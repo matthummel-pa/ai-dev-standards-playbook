@@ -48,6 +48,7 @@
       "WebFetch(domain:make.wordpress.org)",
       "WebFetch(domain:roots.io)",
       "WebFetch(domain:freemius.com)",
+      "WebFetch(domain:phpstan.org)",
       "WebFetch(domain:tailwindcss.com)",
       "WebFetch(domain:vite.dev)",
       "WebFetch(domain:wpbones.com)",

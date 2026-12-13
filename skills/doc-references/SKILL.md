@@ -1,6 +1,6 @@
 ---
 name: doc-references
-description: "Canonical reference docs for Matt's stack (WordPress, Roots, Tailwind, web platform, TypeScript, React/Next/Node/Nest, accessibility, SEO) and the rule for verifying against them. Use before writing code that touches an API you have not checked this session, when a hook, class, CSS feature or browser-support question comes up, or when asked which source to trust."
+description: "Canonical reference docs for Matt's stack (WordPress, Roots, PHPStan, Tailwind, web platform, TypeScript, React/Next/Node/Nest, accessibility, SEO) and the rule for verifying against them. Use before writing code that touches an API you have not checked this session, when a hook, class, CSS feature or browser-support question comes up, or when asked which source to trust."
 ---
 
 # Reference docs: where to verify
@@ -27,6 +27,7 @@ Project `.claude/settings.json` (from `templates/project/`) already allows `WebF
 | Bedrock | https://roots.io/bedrock/ | 12-factor WordPress layout, Composer-managed core/plugins, `.env`, `config/environments/`. |
 | WP Bones — WordPress environments | https://wpbones.com/docs/getting-started/wordpress-environments | Reference for how `WP_ENVIRONMENT_TYPE` / local-staging-production setups are handled. WP Bones itself is a Laravel-style **plugin** framework; it is not part of the Sage/Bedrock stack, so borrow the environment ideas, not the framework. |
 | Freemius Help Center | https://freemius.com/help/ | Monetizing a plugin or theme: SDK setup (`fs_dynamic_init`), plans and pricing, licensing, trials, free/pro builds, checkout, and the Developer Dashboard. Use it for Freemius behavior; the `wp-freemius` skill covers the common SDK patterns. |
+| PHPStan | https://phpstan.org/documentation | Static analysis for PHP: `phpstan.neon` config, rule levels 0 to 10, the baseline, ignoring errors, PHPDoc types and generics, and writing custom rules or extensions. Check it before changing the level, adding an `ignoreErrors` entry, or writing a typed PHPDoc. It covers PHPStan itself, not WordPress; hook and function signatures still come from `developer.wordpress.org`. |
 | Tailwind CSS | https://tailwindcss.com/ | v4 `@theme`, `@custom-variant`, `@utility`, Vite plugin. v3 `tailwind.config.js` answers are usually wrong for v4; check before answering. |
 
 ## Web platform (HTML, CSS, JS, browser support)

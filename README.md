@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/matthummel-pa/ai-dev-standards-playbook/actions/workflows/validate.yml"><img alt="Validate" src="https://github.com/matthummel-pa/ai-dev-standards-playbook/actions/workflows/validate.yml/badge.svg"></a>
   <a href="https://github.com/matthummel-pa/ai-dev-standards-playbook/actions/workflows/pages.yml"><img alt="Docs site" src="https://github.com/matthummel-pa/ai-dev-standards-playbook/actions/workflows/pages.yml/badge.svg"></a>
-  <a href="VERSION"><img alt="Version 1.7.1" src="https://img.shields.io/badge/version-1.7.1-0a66c2"></a>
+  <a href="VERSION"><img alt="Version 1.7.2" src="https://img.shields.io/badge/version-1.7.2-0a66c2"></a>
   <a href="#contribute"><img alt="Public, generic standards" src="https://img.shields.io/badge/standards-generic%20%26%20public-0f766e"></a>
 </p>
 
@@ -73,7 +73,7 @@ flowchart LR
 
 | Skill | Use it when |
 | --- | --- |
-| `doc-references` | Before writing code against an API you haven't verified this session. Lists the official docs for WordPress, Roots/Bedrock, Tailwind, MDN, WHATWG, W3C/ARIA, web.dev, caniuse, TypeScript, React, Next.js, Node, NestJS and SEO, with a source-precedence rule. |
+| `doc-references` | Before writing code against an API you haven't verified this session. Lists the official docs for WordPress, Roots/Bedrock, PHPStan, Tailwind, MDN, WHATWG, W3C/ARIA, web.dev, caniuse, TypeScript, React, Next.js, Node, NestJS and SEO, with a source-precedence rule. |
 | `content-writer` | Writing or editing visitor-facing copy, posts and emails. Adds Editor's Notes when editing someone else's text. |
 | `growth-design` | Landing pages, conversion copy, visual polish or a design review (marketer, graphic designer, web designer personas). |
 | `portfolio-seo` | Writing or auditing portfolio, service or project pages. |
@@ -218,6 +218,7 @@ Full history in [`CHANGELOG.md`](CHANGELOG.md).
 
 | Version | Highlights |
 | --- | --- |
+| **1.7.2** | `doc-references` adds the PHPStan documentation; `phpstan.org` joins the project template's `WebFetch` allowlist. |
 | **1.7.1** | Blog rules aligned: one primary reader per post, grade 6–8, Power Platform keyword pillar removed. |
 | **1.7.0** | Claude Code only again: Cursor plugin, generated rules and export script removed; `/pb:*` command names restored. |
 | **1.6.3** | `/pb:blueprint`, `seo-improvement` and `playbook-guides`, `scripts/doctor.sh`, LF line endings enforced, `business-ops` loads on fewer files. |

@@ -2,6 +2,11 @@
 
 All notable changes to the playbook. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions in `VERSION`.
 
+## [1.7.2] - 2026-12-12
+
+### Added
+- `skills/doc-references`: PHPStan documentation (https://phpstan.org/documentation) as the reference for static analysis config, rule levels, the baseline and PHPDoc types; `phpstan.org` added to the project template's `WebFetch` allowlist.
+
 ## [1.7.1] - 2026-11-22
 
 ### Changed

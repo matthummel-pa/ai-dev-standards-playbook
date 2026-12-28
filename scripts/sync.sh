@@ -40,10 +40,12 @@ public_url="${PLAYBOOK_SKILLS_URL:-https://github.com/matthummel-pa/skills.git}"
 public_dir="$dest/.playbook-public-skills"
 public_skills="seo-improvement doc-references token-discipline"
 
-# Run git with a short time limit so a session never hangs on the network.
+# Both pulls share one time budget, so copying still fits in the 30-second hook limit.
 net_git() {
+  local left=$((22 - SECONDS))
+  [ "$left" -ge 3 ] || return 1
   if command -v timeout >/dev/null 2>&1; then
-    timeout 20 git "$@" >/dev/null 2>&1
+    timeout "$left" git "$@" >/dev/null 2>&1
   else
     GIT_HTTP_LOW_SPEED_LIMIT=1000 GIT_HTTP_LOW_SPEED_TIME=10 git "$@" >/dev/null 2>&1
   fi
@@ -98,6 +100,7 @@ for dir in "$repo"/skills/*/; do
   echo "$name" >> "$manifest"
 done
 
+missing=""
 for name in $public_skills; do
   if [ -f "$public_dir/skills/$name/SKILL.md" ]; then
     rm -rf "${dest:?}/skills/$name"
@@ -105,9 +108,12 @@ for name in $public_skills; do
     echo "$name" >> "$manifest"
   elif [ -d "$dest/skills/$name" ]; then
     echo "$name" >> "$manifest"
+  else
+    missing="$missing $name"
   fi
 done
 
 echo "$head" > "$stamp"
 # One line only, so a session start costs almost nothing in context.
 echo "Playbook rules updated to ${head%+*} ($(git -C "$repo" log -1 --format=%s 2>/dev/null))."
+[ -z "$missing" ] || echo "Not installed (could not reach the public skills repo):$missing. The next session retries."

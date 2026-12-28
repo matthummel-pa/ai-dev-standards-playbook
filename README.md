@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/matthummel-pa/ai-dev-standards-playbook/actions/workflows/validate.yml"><img alt="Validate" src="https://github.com/matthummel-pa/ai-dev-standards-playbook/actions/workflows/validate.yml/badge.svg"></a>
   <a href="https://github.com/matthummel-pa/ai-dev-standards-playbook/actions/workflows/pages.yml"><img alt="Docs site" src="https://github.com/matthummel-pa/ai-dev-standards-playbook/actions/workflows/pages.yml/badge.svg"></a>
-  <a href="VERSION"><img alt="Version 1.7.1" src="https://img.shields.io/badge/version-1.7.1-0a66c2"></a>
+  <a href="VERSION"><img alt="Version 1.8.0" src="https://img.shields.io/badge/version-1.8.0-0a66c2"></a>
   <a href="#contribute"><img alt="Public, generic standards" src="https://img.shields.io/badge/standards-generic%20%26%20public-0f766e"></a>
 </p>
 
@@ -58,7 +58,7 @@ flowchart LR
 | Area | What you get | Loads |
 | --- | --- | --- |
 | 📐 **Rules** `rules/` | `core.md` (always on, < 1 KB) · WordPress standards, stack and review rules · Sage/Roots conventions · frontend/UX · SEO, GEO and analytics · marketing copy · business ops | By file path |
-| 🧠 **Skills** `skills/` | `doc-references` · `content-writer` · `growth-design` · `portfolio-seo` · `geo-blog-post` · `sage-architecture` · `sage-project` · `theme-baseline` · `token-discipline` · `seo-improvement` · `playbook-guides` | When the task needs them |
+| 🧠 **Skills** `skills/` | `content-writer` · `growth-design` · `portfolio-seo` · `geo-blog-post` · `sage-architecture` · `sage-project` · `theme-baseline` · `playbook-guides` | When the task needs them |
 | ⌨️ **Commands** `commands/pb/` | `/pb:new-theme` · `/pb:dev` · `/pb:new-project` · `/pb:blueprint` · `/pb:plan` · `/pb:fix` · `/pb:review` · `/pb:ship` | When you type them |
 | 🕵️ **Agent** `agents/` | `wp-reviewer` — senior WordPress/Sage review of a diff before a PR | On request / proactively |
 | 🪝 **Hook** `hooks/` | `phpcs-on-edit.sh` — runs PHPCS on every PHP file Claude edits and feeds errors back | After every edit |
@@ -73,7 +73,6 @@ flowchart LR
 
 | Skill | Use it when |
 | --- | --- |
-| `doc-references` | Before writing code against an API you haven't verified this session. Lists the official docs for WordPress, Roots/Bedrock, Tailwind, MDN, WHATWG, W3C/ARIA, web.dev, caniuse, TypeScript, React, Next.js, Node, NestJS and SEO, with a source-precedence rule. |
 | `content-writer` | Writing or editing visitor-facing copy, posts and emails. Adds Editor's Notes when editing someone else's text. |
 | `growth-design` | Landing pages, conversion copy, visual polish or a design review (marketer, graphic designer, web designer personas). |
 | `portfolio-seo` | Writing or auditing portfolio, service or project pages. |
@@ -81,9 +80,9 @@ flowchart LR
 | `sage-architecture` | Adding ACF fields in PHP, Customizer settings, dark-mode defaults, the Tailwind/theme.json token bridge, or deploy workflows. |
 | `sage-project` | Starting a new Sage theme, or cloning/running/branching an existing theme repo locally with WordPress Studio and Vite. |
 | `theme-baseline` | Setting up a theme locally, bringing one up to the shared baseline, or shipping a site you host over SSH. A theme sold as a zip keeps its release workflow. |
-| `token-discipline` | Starting work, planning a fix, or when you want fewer tokens or a cheaper model: one task, named files, CI for checks. |
-| `seo-improvement` | Auditing and fixing a WordPress site's SEO in stages, from repo and rendered-page evidence. Asks before robots, redirect, canonical or indexing changes. |
 | `playbook-guides` | Before a ship, a plan, a rules change, or when asked how standards load. Points at the three guides in `playbook/`. |
+
+`doc-references`, `token-discipline` and `seo-improvement` now live in [matthummel-pa/skills](https://github.com/matthummel-pa/skills). `install.sh` and the auto-update still install them.
 
 </details>
 

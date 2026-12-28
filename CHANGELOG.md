@@ -2,6 +2,12 @@
 
 All notable changes to the playbook. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions in `VERSION`.
 
+## [1.8.0] - 2026-12-27
+
+### Changed
+- `doc-references`, `token-discipline` and `seo-improvement` moved to [matthummel-pa/skills](https://github.com/matthummel-pa/skills). `sync.sh` clones that repo into `~/.claude/.playbook-public-skills` and installs those three, so they keep working.
+- After updating, the three skills can be missing for one session, while the old `sync.sh` finishes its last run. The next session installs them.
+
 ## [1.7.1] - 2026-11-22
 
 ### Changed

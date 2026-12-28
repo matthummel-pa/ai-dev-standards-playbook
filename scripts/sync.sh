@@ -6,6 +6,7 @@
 # Installs (real files, no symlinks, so it works on Windows, WSL, macOS and in Cowork):
 #   rules/    → ~/.claude/rules/playbook/        (always-on core.md + path-scoped rules)
 #   skills/*  → ~/.claude/skills/<name>/          (tracked in .playbook-manifest)
+#   three skills from github.com/matthummel-pa/skills → ~/.claude/skills/<name>/
 #   commands/ → ~/.claude/commands/pb/           (/pb:ship, /pb:fix, /pb:plan, /pb:review, /pb:new-project, /pb:new-theme, /pb:dev)
 #   agents/   → ~/.claude/agents/playbook/
 #   hooks/    → ~/.claude/hooks/playbook/
@@ -34,7 +35,35 @@ if [ "$no_pull" -eq 0 ]; then
   fi
 fi
 
-head="$(git -C "$repo" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+# Public skills live in their own repo. Only the ones named here are installed.
+public_url="${PLAYBOOK_SKILLS_URL:-https://github.com/matthummel-pa/skills.git}"
+public_dir="$dest/.playbook-public-skills"
+public_skills="seo-improvement doc-references token-discipline"
+
+# Both pulls share one time budget, so copying still fits in the 30-second hook limit.
+net_git() {
+  local left=$((22 - SECONDS))
+  [ "$left" -ge 3 ] || return 1
+  if command -v timeout >/dev/null 2>&1; then
+    timeout "$left" git "$@" >/dev/null 2>&1
+  else
+    GIT_HTTP_LOW_SPEED_LIMIT=1000 GIT_HTTP_LOW_SPEED_TIME=10 git "$@" >/dev/null 2>&1
+  fi
+}
+
+mkdir -p "$dest"
+if [ ! -d "$public_dir/.git" ]; then
+  # First run clones even with --no-pull, because install.sh needs the files.
+  net_git clone --quiet --depth 1 "$public_url" "$public_dir" || true
+elif [ "$no_pull" -eq 0 ]; then
+  net_git -C "$public_dir" pull --ff-only --quiet || true
+fi
+
+public_head=none
+[ -d "$public_dir/.git" ] && public_head="$(git -C "$public_dir" rev-parse --short HEAD 2>/dev/null || echo none)"
+
+# The stamp covers both repos, so a change in either one reinstalls.
+head="$(git -C "$repo" rev-parse --short HEAD 2>/dev/null || echo unknown)+$public_head"
 [ -f "$stamp" ] && [ "$(cat "$stamp")" = "$head" ] && [ "$force" -eq 0 ] && exit 0
 
 mkdir -p "$dest/rules" "$dest/skills" "$dest/commands" "$dest/agents" "$dest/hooks"
@@ -55,7 +84,12 @@ chmod +x "$dest/hooks/playbook/"*.sh 2>/dev/null || true
 # Skills sit one level deep, so remove only the ones this playbook installed last time.
 if [ -f "$manifest" ]; then
   while IFS= read -r name; do
-    [ -n "$name" ] && rm -rf "${dest:?}/skills/$name"
+    [ -n "$name" ] || continue
+    # Offline with no clone yet: keep the public skills already installed.
+    case " $public_skills " in
+      *" $name "*) [ -f "$public_dir/skills/$name/SKILL.md" ] || continue ;;
+    esac
+    rm -rf "${dest:?}/skills/$name"
   done < "$manifest"
 fi
 : > "$manifest"
@@ -66,6 +100,20 @@ for dir in "$repo"/skills/*/; do
   echo "$name" >> "$manifest"
 done
 
+missing=""
+for name in $public_skills; do
+  if [ -f "$public_dir/skills/$name/SKILL.md" ]; then
+    rm -rf "${dest:?}/skills/$name"
+    cp -R "$public_dir/skills/$name" "$dest/skills/$name"
+    echo "$name" >> "$manifest"
+  elif [ -d "$dest/skills/$name" ]; then
+    echo "$name" >> "$manifest"
+  else
+    missing="$missing $name"
+  fi
+done
+
 echo "$head" > "$stamp"
 # One line only, so a session start costs almost nothing in context.
-echo "Playbook rules updated to $head ($(git -C "$repo" log -1 --format=%s 2>/dev/null))."
+echo "Playbook rules updated to ${head%+*} ($(git -C "$repo" log -1 --format=%s 2>/dev/null))."
+[ -z "$missing" ] || echo "Not installed (could not reach the public skills repo):$missing. The next session retries."
